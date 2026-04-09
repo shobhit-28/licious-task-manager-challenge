@@ -1,6 +1,16 @@
 import type { ReactNode } from "react"
 
 export type Todo = {
+    id: string
+    title: string
+    description: string
+    completed: boolean
+    priority: "low" | "medium" | "high"
+    dueDate: string
+    createdAt?: string
+}
+
+export type DefaultTodo = {
     id?: string
     title: string
     description: string
@@ -24,16 +34,16 @@ export type TodoContextType = {
     changeTodoDueDate: (todo: Todo, newDate: string) => void
     isAddTodoFormOpen: boolean
     openCloseTodo: () => void
-    addNewTodo: (todo: Todo) => void
+    addNewTodo: (todo: DefaultTodo) => void
     deleteTodo: (todoId: string) => void
     openTodoEditor: (todo: Todo) => void
     currSelectedTodoForEditing: {
-        value: Todo
+        value: DefaultTodo
         isEditing: boolean
     }
-    defaultTodoData: Todo
+    defaultTodoData: DefaultTodo
     updateTodo: (todo: Todo) => void
-    todoSelectedObj: { [key: number]: boolean }
+    todoSelectedObj: { [key: string]: boolean }
     selectTodo: (todoId: string) => void
     isAnySelected: boolean
     deleteMultiTodos: () => void

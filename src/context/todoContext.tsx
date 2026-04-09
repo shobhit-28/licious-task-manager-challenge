@@ -1,7 +1,7 @@
 import { useEffect, useState, type JSX } from "react"
 import { todos } from "../../data/data.json"
 import { TodoContext } from "./todoContextContainer"
-import type { Props, SelectedObj, Todo } from "./contextType"
+import type { DefaultTodo, Props, SelectedObj, Todo } from "./contextType"
 
 export const TodoContextHandler = ({ children }: Props): JSX.Element => {
     const getTodaysDate = (): string => {
@@ -27,7 +27,7 @@ export const TodoContextHandler = ({ children }: Props): JSX.Element => {
         return iso
     }
 
-    const defaultTodoData: Todo = {
+    const defaultTodoData: DefaultTodo = {
         title: "",
         description: "",
         completed: false,
@@ -43,7 +43,7 @@ export const TodoContextHandler = ({ children }: Props): JSX.Element => {
     const [todoData, setTodoData] = useState<Todo[]>(todos as Todo[])
     const [isAddTodoFormOpen, setIsAddTodoFormOpen] = useState<boolean>(false)
     const [currSelectedTodoForEditing, setCurrSelectedTodoForEditing] = useState<{
-        value: Todo
+        value: DefaultTodo
         isEditing: boolean
     }>({
         value: defaultTodoData,
@@ -68,7 +68,7 @@ export const TodoContextHandler = ({ children }: Props): JSX.Element => {
         }
     }
 
-    const addNewTodo = (todo: Todo): void => {
+    const addNewTodo = (todo: DefaultTodo): void => {
         setTodoData([
             ...todoData,
             { ...todo, id: generateId(), createdAt: currDateGenerator() }

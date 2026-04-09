@@ -36,7 +36,10 @@ export const AddTodoFormHook = () => {
 
     const onSubmit = (data: Todo): void => {
         if (currSelectedTodoForEditing?.isEditing) {
-            updateTodo(data)
+            updateTodo({
+                ...data,
+                id: currSelectedTodoForEditing.value.id!
+            })
         } else {
             addNewTodo(data)
         }

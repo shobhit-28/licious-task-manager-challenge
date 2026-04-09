@@ -1,5 +1,6 @@
 import type { JSX } from "react"
 import { useTodoContext } from "../../context/todoContextContainer"
+import { TodoCard } from "../../components/TodoCard/TodoCard"
 
 const HomePage = (): JSX.Element => {
     const { todoData } = useTodoContext()
@@ -9,7 +10,7 @@ const HomePage = (): JSX.Element => {
     return (
         <div className="page">
             <div className='flex flex-wrap justify-start gap-3'>
-                Home Page
+                {todoData.map((todo) => <TodoCard todo={todo} key={todo.id} />)}
             </div>
         </div>
     )
