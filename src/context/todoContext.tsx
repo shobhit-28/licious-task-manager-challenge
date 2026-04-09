@@ -40,7 +40,14 @@ export const TodoContextHandler = ({ children }: Props): JSX.Element => {
         tempObj[todos[index].id] = false
     }
 
-    const [todoData, setTodoData] = useState<Todo[]>(todos as Todo[])
+    const [todoData, setTodoData] = useState<Todo[]>(() => {
+        try {
+            const stored = localStorage.getItem("todos")
+            return stored ? JSON.parse(stored) : todos
+        } catch {
+            return todos
+        }
+    })
     const [isAddTodoFormOpen, setIsAddTodoFormOpen] = useState<boolean>(false)
     const [currSelectedTodoForEditing, setCurrSelectedTodoForEditing] = useState<{
         value: DefaultTodo
@@ -139,6 +146,10 @@ export const TodoContextHandler = ({ children }: Props): JSX.Element => {
             return updated
         })
     }
+
+    useEffect(() => {
+        localStorage.setItem("todos", JSON.stringify(todoData))
+    }, [todoData])
 
     return (
         <TodoContext.Provider

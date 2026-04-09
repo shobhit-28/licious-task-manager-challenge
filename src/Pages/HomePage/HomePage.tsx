@@ -3,6 +3,7 @@ import { useTodoContext } from "../../context/todoContextContainer"
 import { TodoCard } from "../../components/TodoCard/TodoCard"
 import { SearchBar } from "../../components/searchBar/SearchBar"
 import { FilterBar } from "../../components/filter/FilterBar"
+import { TaskCount } from "../../components/Count/Count.tsx"
 
 const HomePage = (): JSX.Element => {
     const { todoData } = useTodoContext()
@@ -14,7 +15,10 @@ const HomePage = (): JSX.Element => {
     return (
         <div className="page">
             <SearchBar onResults={setDisplayedTodos} />
-            <FilterBar onResults={setDisplayedTodos} />
+            <div className="flex justify-between">
+                <FilterBar onResults={setDisplayedTodos} />
+                <TaskCount></TaskCount>
+            </div>
 
             <div className='flex flex-wrap justify-start gap-3'>
                 {displayedTodos.map((todo) => <TodoCard todo={todo} key={todo.id} />)}
