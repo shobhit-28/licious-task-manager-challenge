@@ -4,10 +4,13 @@ import { TodoCard } from "../../components/TodoCard/TodoCard"
 import { SearchBar } from "../../components/searchBar/SearchBar"
 import { FilterBar } from "../../components/filter/FilterBar"
 import { TaskCount } from "../../components/Count/Count.tsx"
+import type { Todo } from "../../context/contextType.ts"
+import { BsGrid3X3Gap, BsList } from "react-icons/bs"
 
 const HomePage = (): JSX.Element => {
     const { todoData } = useTodoContext()
-    const [displayedTodos, setDisplayedTodos] = useState(todoData)
+    const [displayedTodos, setDisplayedTodos] = useState<Todo[]>(todoData)
+    const [view, setView] = useState<'list' | 'grid'>('list')
 
 
     console.log(todoData)
@@ -21,11 +24,37 @@ const HomePage = (): JSX.Element => {
                 <TaskCount />
             </div>
 
-            <div className=' grid gap-4
-                min_xl:grid-cols-4
-                xl:grid-cols-3
-                lg:grid-cols-2
-                sm:grid-cols-1'>
+            <div className="flex justify-start mb-4">
+                <div className="flex bg-gray-200 rounded-lg p-1 shadow-inner">
+                    <button
+                        onClick={() => setView("grid")}
+                        className={`flex items-center gap-1 px-3 py-1 text-sm rounded-md transition-all
+                        ${view === "grid"
+                                ? "bg-white shadow text-black"
+                                : "text-gray-600 hover:text-black"
+                            }`}
+                    >
+                        <BsGrid3X3Gap />
+                        Grid
+                    </button>
+
+                    <button
+                        onClick={() => setView("list")}
+                        className={`flex items-center gap-1 px-3 py-1 text-sm rounded-md transition-all
+                        ${view === "list"
+                                ? "bg-white shadow text-black"
+                                : "text-gray-600 hover:text-black"
+                            }`}
+                    >
+                        <BsList />
+                        List
+                    </button>
+                </div>
+            </div>
+
+            <div className={`grid gap-4
+                ${view === 'list' ? 'grid-cols-1' : "min_xl:grid-cols-4 xl:grid-cols-3 lg:grid-cols-2 sm:grid-cols-1"
+                }`}>
                 {displayedTodos.map((todo) => (
                     <TodoCard todo={todo} key={todo.id} />
                 ))}
