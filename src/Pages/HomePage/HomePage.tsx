@@ -1,4 +1,4 @@
-import { useState, type JSX } from "react"
+import { useEffect, useState, type JSX } from "react"
 import { useTodoContext } from "../../context/todoContextContainer"
 import { TodoCard } from "../../components/TodoCard/TodoCard"
 import { SearchBar } from "../../components/searchBar/SearchBar"
@@ -10,10 +10,14 @@ import { BsGrid3X3Gap, BsList } from "react-icons/bs"
 const HomePage = (): JSX.Element => {
     const { todoData } = useTodoContext()
     const [displayedTodos, setDisplayedTodos] = useState<Todo[]>(todoData)
-    const [view, setView] = useState<'list' | 'grid'>('list')
+    const [view, setView] = useState<"grid" | "list">(() => {
+        const saved = localStorage.getItem("todo-view")
+        return saved === "list" ? "list" : "grid"
+    })
 
-
-    console.log(todoData)
+    useEffect(() => {
+        localStorage.setItem("todo-view", view)
+    }, [view])
 
     return (
         <div className="page w-full max-w-[1200px] mx-auto">
