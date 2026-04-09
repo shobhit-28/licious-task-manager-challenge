@@ -39,14 +39,16 @@ export const TodoCard = ({ todo }: Props): JSX.Element => {
     return (
         <>
             <div
-                className={`group relative rounded w-full sm:w-[48%] md:w-[32%] lg:w-[24%] p-4 flex flex-col gap-2 cursor-pointer 
-          ${isSelected
+                className={`group relative rounded 
+                    w-[23%] lg:w-[31%] md:w-[48%] sm:w-full
+                    p-4 sm:p-3 flex flex-col gap-2 cursor-pointer
+                    ${isSelected
                         ? "bg-blue-100 ring-2 ring-blue-600 shadow-[rgba(0,_0,_255,_0.35)_0px_6px_14px]"
                         : todo.completed
                             ? "bg-green-100"
                             : "bg-orange-100"
                     } 
-          shadow-[rgba(0,_0,_0,_0.24)_0px_1px_3px] duration-700 hover:shadow-[rgba(0,_0,_0,_0.24)_0px_3px_8px]`}
+                    shadow-[rgba(0,_0,_0,_0.24)_0px_1px_3px] duration-700 hover:shadow-[rgba(0,_0,_0,_0.24)_0px_3px_8px]`}
                 onDoubleClick={handleDoubleClick}
                 onClick={handleSingleClick}
             >
@@ -56,7 +58,7 @@ export const TodoCard = ({ todo }: Props): JSX.Element => {
                     </div>
                 )}
 
-                <h1 className="cursive">{todo.title}</h1>
+                <h1 className="cursive text-lg sm:text-base break-words">{todo.title}</h1>
 
                 {!isSelected && (
                     <div className="absolute top-2 right-2 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
@@ -100,7 +102,7 @@ export const TodoCard = ({ todo }: Props): JSX.Element => {
                     </div>
                 </div>
 
-                <p className="text-sm max-h-16 overflow-y-auto break-words">
+                <p className="text-sm sm:text-xs max-h-16 overflow-y-auto break-words">
                     {todo.description}
                 </p>
 

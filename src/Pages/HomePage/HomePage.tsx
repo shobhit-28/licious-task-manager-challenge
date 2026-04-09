@@ -13,15 +13,18 @@ const HomePage = (): JSX.Element => {
     console.log(todoData)
 
     return (
-        <div className="page">
+        <div className="page w-full max-w-[1200px] mx-auto">
             <SearchBar onResults={setDisplayedTodos} />
-            <div className="flex justify-between">
+
+            <div className="flex justify-between items-center gap-3 md:flex-col md:items-stretch">
                 <FilterBar onResults={setDisplayedTodos} />
-                <TaskCount></TaskCount>
+                <TaskCount />
             </div>
 
-            <div className='flex flex-wrap justify-start gap-3'>
-                {displayedTodos.map((todo) => <TodoCard todo={todo} key={todo.id} />)}
+            <div className='flex flex-wrap justify-start md:justify-center gap-3'>
+                {displayedTodos.map((todo) => (
+                    <TodoCard todo={todo} key={todo.id} />
+                ))}
             </div>
         </div>
     )

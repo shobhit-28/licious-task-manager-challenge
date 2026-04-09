@@ -5,7 +5,7 @@ export const TaskCount = (): JSX.Element => {
   const { total, pending, completed } = useTaskCountHook()
 
   return (
-    <div className="flex gap-4 mb-4 flex-wrap">
+    <div className="flex gap-3 mb-4 flex-wrap sm:flex-col">
       <div className="px-3 py-1 rounded bg-gray-200 text-sm">
         Total: {total}
       </div>

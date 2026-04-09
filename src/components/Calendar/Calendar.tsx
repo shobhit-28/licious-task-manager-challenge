@@ -19,7 +19,7 @@ export const Calendar = ({
         <Dialog
             open={open}
             as="div"
-            className="relative z-10 focus:outline-none"
+            className="w-full max-w-md sm:max-w-[95%] rounded-xl bg-white/10 p-6 sm:p-3 relative z-10 focus:outline-none"
             onClose={() => close("")}
         >
             <div className="fixed inset-0 z-10 w-screen overflow-y-auto">

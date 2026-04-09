@@ -20,7 +20,7 @@ export const SearchBar = ({ onResults }: Props): JSX.Element => {
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         placeholder="Search todos..."
-        className="w-full p-3 rounded-md border border-gray-300 outline-none focus:ring-2 focus:ring-blue-500"
+        className="w-full p-3 sm:p-2 text-sm sm:text-xs rounded-md border border-gray-300 outline-none focus:ring-2 focus:ring-blue-500"
       />
     </div>
   )

@@ -29,7 +29,7 @@ export const Form = (): JSX.Element => {
     <Dialog
       open={isAddTodoFormOpen}
       as="div"
-      className="relative z-10 focus:outline-none"
+      className="w-full max-w-md sm:max-w-[90%] rounded-xl bg-blue-950/10 p-6 sm:p-4 relative z-10 focus:outline-none"
       onClose={openCloseTodo}
     >
       <div className="fixed inset-0 z-10 w-screen overflow-y-auto">
