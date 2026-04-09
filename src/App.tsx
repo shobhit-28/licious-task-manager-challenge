@@ -4,8 +4,9 @@ import { Route, Routes } from "react-router-dom"
 import HomePage from "./Pages/HomePage/HomePage"
 import { AddBtn } from './components/addTodo/Button/Button'
 import { Form } from "./components/addTodo/Form/Form"
-// main.tsx or index.tsx
-import "flatpickr/dist/flatpickr.min.css"
+import "flatpickr/dist/themes/material_blue.css"
+import { DeleteMultiTodoBtn } from "./components/DeleteMulti/DeleteMulti"
+
 function App(): JSX.Element {
 
   return (
@@ -16,6 +17,7 @@ function App(): JSX.Element {
         <Route path='/' element={<HomePage />} />
       </Routes>
       <Form />
+      <DeleteMultiTodoBtn />
     </>
   )
 }
