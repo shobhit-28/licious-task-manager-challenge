@@ -77,6 +77,7 @@ export const TodoContextHandler = ({ children }: Props): JSX.Element => {
     }
 
     const openCloseTodo = (): void => {
+        console.log(isAddTodoFormOpen)
         setIsAddTodoFormOpen(!isAddTodoFormOpen)
         if (!isAddTodoFormOpen) {
             setCurrSelectedTodoForEditing({
