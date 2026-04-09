@@ -3,11 +3,14 @@ import { createRoot } from 'react-dom/client'
 import './App.css'
 import App from './App.tsx'
 import { BrowserRouter } from 'react-router-dom'
+import { TodoContextHandler } from './context/todoContext.tsx'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <BrowserRouter>
-      <App />
+      <TodoContextHandler>
+        <App />
+      </TodoContextHandler>
     </BrowserRouter>
   </StrictMode>,
 )
