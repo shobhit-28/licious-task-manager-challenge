@@ -1,73 +1,55 @@
-# React + TypeScript + Vite
+# 📝 Task Manager
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## 🚀 Overview
+A **Task Manager application** with focus on clean UI, smooth UX, and scalable architecture.
 
-Currently, two official plugins are available:
+The app allows users to:
+- Create, update, delete tasks
+- Mark tasks as completed
+- Filter, search, and manage tasks efficiently
+- Switch between **Grid** and **List** views
+- Persist data locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## 🖼️ Screenshots
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Grid View
+![Grid View](./screenshots/grid_img.png)
 
-## Expanding the ESLint configuration
+### List View
+![List View](./screenshots/list_img.png)
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Create Task
+![Create Task](./screenshots/createTask.png)
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### Update Task
+![Update Task](./screenshots/update_task.png)
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### Filters & Controls
+![Filters](./screenshots/filter1.png)
+![Filters](./screenshots/filter2.png)
+---
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## ✨ Design Decisions
+- Logic separated into custom hooks
+- Context for Central State Management
+- Implemented Debounced Search in Search Bar
+- Implemented Grid/Layout toggle button
+---
+
+## 📦 Setup Instructions
+
+### 1. Clone the repository
+```bash
+git clone https://github.com/shobhit-28/licious-task-manager-challenge.git
+cd licious-task-manager-challenge
 ```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### 2. Install dependencies
+```bash  
+npm i
+```
+### 3. Run the application
+```bash  
+npm run dev
 ```

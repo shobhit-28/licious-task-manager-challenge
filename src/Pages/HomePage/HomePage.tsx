@@ -12,7 +12,7 @@ const HomePage = (): JSX.Element => {
     const [displayedTodos, setDisplayedTodos] = useState<Todo[]>(todoData)
     const [view, setView] = useState<"grid" | "list">(() => {
         const saved = localStorage.getItem("todo-view")
-        return saved === "list" ? "list" : "grid"
+        return saved === "grid" ? "grid" : "list"
     })
 
     useEffect(() => {

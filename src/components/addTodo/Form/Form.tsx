@@ -36,7 +36,9 @@ export const Form = (): JSX.Element => {
         <div className="flex min-h-full items-center justify-center p-4">
           <DialogPanel className="max-w-md rounded-xl bg-blue-950/10 p-6 backdrop-blur-2xl">
             <DialogTitle className="text-base/7 font-medium cursive">
-              New TODO
+              {currSelectedTodoForEditing.isEditing
+                ? "Update Task"
+                : "New Task"}
             </DialogTitle>
 
             <form
@@ -144,8 +146,8 @@ export const Form = (): JSX.Element => {
                 className="self-end p-2 text-sm border rounded-md border-blue-500"
               >
                 {currSelectedTodoForEditing.isEditing
-                  ? "Update Todo"
-                  : "Create Todo"}
+                  ? "Update Task"
+                  : "Create Task"}
               </button>
             </form>
           </DialogPanel>
