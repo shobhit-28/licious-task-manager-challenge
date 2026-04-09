@@ -21,7 +21,11 @@ const HomePage = (): JSX.Element => {
                 <TaskCount />
             </div>
 
-            <div className='flex flex-wrap justify-start md:justify-center gap-3'>
+            <div className=' grid gap-4
+                min_xl:grid-cols-4
+                xl:grid-cols-3
+                lg:grid-cols-2
+                sm:grid-cols-1'>
                 {displayedTodos.map((todo) => (
                     <TodoCard todo={todo} key={todo.id} />
                 ))}

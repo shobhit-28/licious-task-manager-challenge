@@ -40,7 +40,6 @@ export const TodoCard = ({ todo }: Props): JSX.Element => {
         <>
             <div
                 className={`group relative rounded 
-                    w-[23%] lg:w-[31%] md:w-[48%] sm:w-full
                     p-4 sm:p-3 flex flex-col gap-2 cursor-pointer
                     ${isSelected
                         ? "bg-blue-100 ring-2 ring-blue-600 shadow-[rgba(0,_0,_255,_0.35)_0px_6px_14px]"
