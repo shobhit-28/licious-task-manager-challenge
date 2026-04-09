@@ -1,4 +1,4 @@
-import { JSX } from "react"
+import type { JSX } from "react"
 import { useTaskCountHook } from "./Count"
 
 export const TaskCount = (): JSX.Element => {
